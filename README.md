@@ -4,9 +4,21 @@
 
 ## 安装
 
+请指定仓库的 `skills/` 目录，避免从仓库根目录扫描到 `.claude/skills/` 中的同名旧版。已安装旧版的用户请先备份个人修改。
+
+仅安装到 Codex，使用以下命令。
+
 ```bash
-npx -y skills add edccyf-web/FAGI-XHS -g --all --full-depth
+npx -y skills add https://github.com/edccyf-web/FAGI-XHS/tree/main/skills -g -a codex -y --skill '*' --full-depth
 ```
+
+如需安装到所有支持的工具，使用以下命令。
+
+```bash
+npx -y skills add https://github.com/edccyf-web/FAGI-XHS/tree/main/skills -g --all --full-depth
+```
+
+安装后在新会话中让 FAGI 检索“泰山 夜爬”。应能定位 R084 第 36 页。共享知识库随技能安装，检索脚本使用 Python 3 标准库，无须提供原始报告。缺少原件时会标注“知识库转述，原页待核”。
 
 包含主入口、对标分析、关键词规划、双账号策略、标题、笔记、合规检查、发布前审查、数据复盘、闭环电商经营及更新器。安装会与同名的原版技能重合，请勿在未备份的情况下覆盖已有个人修改。当前交付不修改任何已安装技能。
 
