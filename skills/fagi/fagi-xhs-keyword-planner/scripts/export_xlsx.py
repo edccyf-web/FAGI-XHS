@@ -145,7 +145,9 @@ def export_xlsx(data, output_path, account_stage="新号起号期", brand=""):
 
     # ====== Sheet 2: 关键词矩阵 ======
     ws_matrix = wb.create_sheet("关键词矩阵")
-    matrix_headers = ["维度", "序号", "关键词", "搜索意图", "策略价值", "建议账号", "词根", "词根月搜索量", "置信度", "来源", "核验时间"]
+    from hotwords import HEADER, historical_index, normalize
+    history = historical_index()
+    matrix_headers = ["维度", "序号", "关键词", "搜索意图", "策略价值", "建议账号", "词根", "词根月搜索量", "置信度", "来源", "核验时间", HEADER]
     for col, h in enumerate(matrix_headers, 1):
         cell = ws_matrix.cell(row=1, column=col, value=h)
         cell.font = header_font
@@ -186,7 +188,11 @@ def export_xlsx(data, output_path, account_stage="新号起号期", brand=""):
             c.border = thin_border
             c.font = body_font
             c.alignment = Alignment(vertical="top", wrap_text=True)
+        historical = ws_matrix.cell(row=row_idx, column=12, value=history.get(normalize(item["keyword"])))
+        historical.border = thin_border
+        historical.alignment = Alignment(wrap_text=True, vertical="top")
         row_idx += 1
+    ws_matrix.column_dimensions["L"].width = 42
     for col in ("G", "H", "I", "J", "K"):
         ws_matrix.column_dimensions[col].width = 22 if col != "J" else 44
     

@@ -1,28 +1,31 @@
 # FAGI 小红书生态融合智能体
 
-> **F**usion **A**gent **G**roup **I**ntelligence — 八位专家 agent 协作的小红书经营工具箱
+[离线知识库](references/reports/catalog.md) · [跨报告决策手册](references/reports/methods.md) · [检索用法](references/reports/guide.md)
 
-FAGI 是小红书生态经营体系的统一入口。你不需要记住八个工具的名字，只需要把需求告诉 FAGI，它会自动路由到最合适的专家，完成后推荐下一步。
+> **F**usion **A**gent **G**roup **I**ntelligence — 九位专家 agent 协作的小红书经营工具箱
+
+FAGI 是小红书生态经营体系的统一入口。你不需要记住九个工具的名字，只需要把需求告诉 FAGI，它会自动路由到最合适的专家，完成后推荐下一步。
 
 ## 核心特性
 
 - 🎯 **单入口路由**：用户只对 FAGI 说话，FAGI 自动识别意图并路由到最合适的专家
 - 🔄 **完整闭环**：研究 → 规划 → 创作 → 审查 → 复盘，覆盖小红书经营全流程
-- 🤝 **多 agent 协作**：八位专家各有专长，FAGI 负责协调衔接和结果流转
+- 🤝 **多 agent 协作**：九位专家各有专长，FAGI 负责协调衔接和结果流转
 - 🧭 **动态导航**：每步完成后根据实际结论推荐下一步，不预设固定流程
 - 🆕 **新手友好**：第一次使用有完整教程，用任务语言描述能力，不展示技术细节
 
-## 八位专家 + 更新器
+## 九位专家 + 更新器
 
 | 专家 | 擅长 | 闭环位置 |
 |---|---|---|
-| **对标分析师** | 1–3 个账号的五维研究 + 可借鉴内容 + 适配建议 | 研究 |
+| **对标分析师** | 1–3 个账号的六维研究 + 可借鉴内容 + 选题建议 | 研究 |
 | **关键词研究员** | 10 维关键词矩阵 + 搜索量验证 + 账号阶段部署策略 | 研究 |
 | **双账号策略师** | 双账号定位 + 月度 12 条选题 + 三阶段节奏 + 跨月迭代 | 规划 |
 | **标题优化师** | 8 种框架 + 75 个爆款公式库 + ≤20 字标题 + 张力检查 | 创作 |
 | **笔记作家** | 5 篇完整笔记 + AI 味修正 + 关键词密度 + 合规自检 | 创作 |
 | **合规检测官** | 小红书违禁词 9 大章节 + 广告法增补 + 评分 + OCR | 审查 |
 | **发布前审查官** | 多平台（抖音/小红书/视频号）审稿 + 保意修复 + 个人规则库 | 审查 |
+| **小红书闭环电商运营专家** | 品牌与买点、双号与店铺、内容成交、服务复购、聚光及千帆预算与风险 | 经营 |
 | **数据复盘师** | 六层漏斗诊断 + 加码/砍掉判断 + 数据仪表盘 | 复盘 |
 | **更新器** | 从 GitHub 同步最新 FAGI，保留用户个人数据 | 维护 |
 
@@ -73,6 +76,7 @@ fagi/
 │   └── data/
 ├── fagi-xhs-data-review/             # 数据复盘师
 │   └── SKILL.md
+├── fagi-xhs-ecommerce-operator/       # 小红书闭环电商运营专家
 ├── fagi-update/                      # 更新器（从 GitHub 同步最新 FAGI）
 │   └── SKILL.md
 ├── LICENSE                           # MIT
@@ -91,7 +95,7 @@ fagi/
 # 示例：创建符号链接加载点
 ln -sfn /path/to/your/project/skills/fagi /path/to/your/project/.workbuddy/skills/fagi
 ln -sfn /path/to/your/project/skills/fagi-xhs-keyword-planner /path/to/your/project/.workbuddy/skills/fagi-xhs-keyword-planner
-# ... 其余 7 个子 skill + fagi-update 同理
+# ... 其余 8 个子 skill + fagi-update 同理
 ```
 
 ## 使用方式
@@ -174,7 +178,7 @@ ln -sfn /path/to/your/project/skills/fagi-xhs-keyword-planner /path/to/your/proj
 
 | skill 目录 | 角色名 | 核心能力 |
 |---|---|---|
-| `fagi-xhs-competitor-analyzer` | 对标分析师 | 赛道、粉丝、爆文、内容逻辑、可借鉴内容五维分析；无数据不编造 |
+| `fagi-xhs-competitor-analyzer` | 对标分析师 | 赛道、粉丝、爆文、内容逻辑、可借鉴内容与选题机会六维分析；无数据不编造 |
 | `fagi-xhs-keyword-planner` | 关键词研究员 | 10 维关键词矩阵 + DSO100 搜索量验证 + 账号阶段部署策略 |
 | `fagi-xhs-dual-account-strategist` | 双账号策略师 | 3 轮对话 + 双账号策略 + 12 条月度选题 + Excel 导出 |
 | `fagi-xhs-title-optimizer` | 标题优化师 | 8 框架首轮 + 75 公式库重试 + Top 3 推荐 |
@@ -182,6 +186,7 @@ ln -sfn /path/to/your/project/skills/fagi-xhs-keyword-planner /path/to/your/proj
 | `fagi-xhs-compliance-check` | 合规检测官 | 9 大章节违禁词 + 广告法增补 + 评分 + OCR 图片识别 |
 | `fagi-publish-precheck` | 发布前审查官 | 多平台逐条判定 + 保意修复 + 个人规则库沉淀 |
 | `fagi-xhs-data-review` | 数据复盘师 | 六层漏斗诊断 + 加码/砍掉判断 + HTML 数据仪表盘 |
+| `fagi-xhs-ecommerce-operator` | 小红书闭环电商运营专家 | 双号与店铺、内容成交、投放与风险 |
 | `fagi-update` | 更新器 | 从 GitHub 同步最新 FAGI，保留用户个人数据 |
 
 ## 许可证
@@ -207,3 +212,10 @@ ln -sfn /path/to/your/project/skills/fagi-xhs-keyword-planner /path/to/your/proj
 更新器提供 `fagi-update/scripts/sync_skills.py`：默认只输出计划，加 `--apply` 执行用户已授权的更新。按同一安装目录的技能身份和版本去重，将确认旧版移到加载目录外的可恢复备份；不同宿主各自安装不算重复，更高版本、同版不同内容、数据冲突或链接依赖会阻止自动删除。个人数据和原有链接保留。
 
 FAGI 1.4.0：选题策划、标题优化师、笔记生产专家加入买点执行规则。先按赛道品类、具体消费人群与使用/决策场景分析选择价值，再连接产品事实、可信依据和适用条件，贯穿选题、标题与正文。支持信息决策与视觉审美，区分需求证据和待验证假设，不强造痛点或效果承诺。保留现有导出及 AI 味质检。本次分发仅包含执行规则，不附理论原文。
+
+## FAGI 1.5.0
+
+- 竞品分析师 1.6.0 在同一张表呈现六个维度，并按竞品样本缺口和已确认的团队能力给出选题建议。
+- 数据复盘师 1.0.2 在报告和 HTML 看板呈现「观察现象｜优先核对｜下一篇可尝试的动作」，并读取搜索来源指标。
+- 合规检测官 1.1.0 更新小红书规则及广告审查依据，补齐导流、买手、引证、商业标识和 AI 声明。
+- 发布前审查官 1.1.0 补齐抖音、小红书、微信视频号的分场景审查规则。

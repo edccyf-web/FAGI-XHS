@@ -30,7 +30,11 @@ with tempfile.TemporaryDirectory() as d:
     (a / 'unrelated').mkdir(); (a / 'unrelated/SKILL.md').write_text('unrelated')
     plan = module.sync(source, [a, b]); assert not plan['applied'] and not (a / 'fagi').exists()
     initial = module.sync(source, [a, b], True); assert initial['applied']
-    assert all(len([p for p in r.iterdir() if module.skill_name(p)]) == 10 for r in [a, b])
+    expected = {'fagi', *json.loads((source / 'package.json').read_text())['fagi']['agents']}
+    assert 'fagi-xhs-ecommerce-operator' in expected
+    for root in (a, b):
+        assert sorted(filter(None, map(module.skill_name, root.iterdir()))) == sorted(expected)
+        assert (root / 'fagi-xhs-ecommerce-operator/scripts/budget.py').is_file()
     assert all(p['files_changed'] == 0 for p in module.sync(source, [a, b])['installations'])
     old = duplicate(a, name + '-v1.3')
     (old / 'data').mkdir(); (old / 'data/personal.txt').write_text('keep me')
@@ -48,7 +52,8 @@ with tempfile.TemporaryDirectory() as d:
     (bad / 'data/personal.txt').write_text('different')
     assert module.sync(source, [a], True)['blocked'] and bad.exists()
     shutil.rmtree(bad)
-    custom = duplicate(a, name + '-custom', '1.4.0')
+    source_version = json.loads((source / name / 'package.json').read_text())['version']
+    custom = duplicate(a, name + '-custom', source_version)
     (custom / 'SKILL.md').write_text((custom / 'SKILL.md').read_text() + '\ncustom')
     assert module.sync(source, [a], True)['blocked'] and custom.exists()
     shutil.rmtree(custom)

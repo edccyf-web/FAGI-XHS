@@ -1,5 +1,7 @@
 # xhs-dual-account-strategist
 
+1.2.0 先分析角色、创作者年龄、细分行业与消费场景，再规划个人 IP 和蓝 V。每月 24 条笔记之外另附直播脚本及社群日历。详见[策划方法](references/strategy-method.md)和[导出字段](references/local-pipeline.md)。旧数据可复盘，重新导出需要补齐新增字段。
+
 **小红书双账号内容策略与月度选题规划 Skill**
 
 > 融合「小红书运营策略专家」角色与「双账号内容策略框架」，支持跨月记忆迭代的双账号月度选题规划工具。

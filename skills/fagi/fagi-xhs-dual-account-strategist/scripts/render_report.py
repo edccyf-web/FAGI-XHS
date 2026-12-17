@@ -17,7 +17,8 @@ def table(headers, rows):
 
 
 def validate(data):
-    errors = []
+    from planning import check
+    errors = check(data)
     for key in ('industry', 'category', 'pain_points', 'stage', 'month'):
         if not data.get('meta', {}).get(key):
             errors.append(f'缺行业参数：{key}')
@@ -63,9 +64,10 @@ def validate(data):
 
 
 def render(data):
+    from planning import META, PLANS, FIELDS
     m = data.get('meta', {})
     sections = ['# 小红书双账号内容策略与选题规划', '## 板块 1：账号内容策略', '### 行业参数确认',
-                table(['参数', '内容'], [(k, v) for k, v in m.items()]), '### 策略总览',
+                table(['参数', '内容'], [(META.get(k, k), v) for k, v in m.items()]), '### 策略总览',
                 table(['维度', '个人 IP 号', '品牌号'], [(x.get('dim'), x.get('ip_value'), x.get('brand_value')) for x in data['strategy']])]
     for a, title in [('ip', '个人 IP 号'), ('brand', '品牌号')]:
         sections += ['### ' + title + '内容类型体系', table(['类型', '占比', '作用', '行业化示例'],
@@ -76,7 +78,10 @@ def render(data):
     sections += ['### 双号联动', linkage.get('core_idea', ''), table(['维度', '个人 IP 号', '品牌号'],
                  [(x.get('dim'), x.get('ip_action'), x.get('brand_action')) for x in linkage.get('items', [])]),
                  '### CTA 策略', table(['阶段', '个人号 CTA', '品牌号 CTA'],
-                 [(x.get('stage'), x.get('ip_cta'), x.get('brand_cta')) for x in data['cta_strategy']]), '## 板块 2：月度选题规划']
+                 [(x.get('stage'), x.get('ip_cta'), x.get('brand_cta')) for x in data['cta_strategy']])]
+    for key, title in PLANS.items():
+        sections += ['### ' + title, table(list(FIELDS.values()), [[row[f] for f in FIELDS] for row in data[key]])]
+    sections.append('## 板块 2：月度选题规划')
     for a, title in [('ip', '个人 IP 号'), ('brand', '品牌号')]:
         end = 'linkage' if a == 'ip' else 'cta'
         sections += ['### ' + title + '选题表', table(['序号', '日期建议', '内容类型', '选题标题', '内容核心', '视觉方向', '联动' if a == 'ip' else 'CTA'],
@@ -104,7 +109,7 @@ def main():
         Path(args.xlsx).parent.mkdir(parents=True, exist_ok=True)
         export_xlsx(data, args.xlsx)
     print(json.dumps({'status': 'ok', 'markdown': args.markdown, 'xlsx': args.xlsx,
-                      'manual_checks': ['原创角度', '视觉是否具体', '跨月递进', '至少 2 条真实跨号联动', '转化闭环与合规']}, ensure_ascii=False))
+                      'manual_checks': ['角色与年龄依据', '理论取舍', '双号调性与证据', '直播及社群执行性', '原创角度', '视觉是否具体', '跨月递进', '至少 2 条真实跨号联动', '转化闭环与合规']}, ensure_ascii=False))
 
 
 if __name__ == '__main__':

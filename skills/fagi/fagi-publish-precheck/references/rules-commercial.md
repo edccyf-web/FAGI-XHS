@@ -1,5 +1,6 @@
-# 商业内容规则 — rules-commercial.md
+# 商业内容审核
 
-涵盖：软广报备、带货话术红线、促销用语规范、佣金/价格披露要求。
-
-> ⚠️ **本文件为规则框架占位文件**。完整规则文档需社区共建，欢迎提交 PR。
+1. **先定性质**。结合实际推销、发布主体、目标受众和购买场景找商业关系。佣金、赠品、付费和预约入口是重要线索。未挂链接或公开企业身份均需结合实际内容。消费测评、知识介绍或体验分享构成广告并附加购买方式时，检查显著标明「广告」。平台营销标签、合作报备、法定广告标明、AI 声明各有依据。 [广告法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html) · [互联网广告管理办法第九条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_d93a579afd45413e8576e4623fab348f.html) · [可识别性执法指南](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/ggjgs/art/2024/art_89824524f2804c5594e95408fbdf8602.html)
+2. **核对证明和条件**。外部引证、委托检测和广告主自证分开核对。效果、排名或对比要有可验证证据，并交代适用范围、时间和测试条件，限制语必须能读清楚。检测有效仅限样品的范围不能扩大到全部商品。AI 生成数据不能冒充真实测量。绝对化用语须看实际指向和执法指南的具体条件，电商平台规则继续单独判断。 [广告引证内容执法指南](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/ggjgs/art/2026/art_8962fc1e4eb44a87b93d265af43b6940.html) · [绝对化用语执法指南](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/ggjgs/art/2023/art_64279265c896452f8f638f2de12b8003.html)
+3. **核对承接和价格**。对照实际结算、优惠期限、参与条件、比较价格、附加费用和库存。需要调整交易链路时按对应平台的适用规则核验账号权限及场景，检查实际去向。不能把联系方式改放评论、私信、主页或小号来规避。 [明码标价和禁止价格欺诈规定](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html) · [规范促销行为暂行规定](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cae53a080be2401e8f91c6d6291539f8.html)
+4. **直播销售**。直播电商按 2026 年 2 月 1 日起施行的管理办法复核。达人以自己名义推荐或证明、将推介直播剪成片段再发布，按第 35 条核对广告属性及责任。AI 生成的人物图像、视频参与直播电商时，按第 37 条持续向消费者提示。直播、剪辑短视频和商品页分别核查。 [直播电商监督管理办法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2026/art_ce66ea61fcec4583b5dbd677f470088b.html)

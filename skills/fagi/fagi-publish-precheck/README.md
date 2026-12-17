@@ -1,4 +1,4 @@
-# yuwen-publish-precheck
+# 发布前预审查专家 1.1.0
 
 **国内自媒体发布前风险自审与保意修复 Skill**
 
@@ -21,6 +21,10 @@
 
 ---
 
+## 规则版本
+
+2026 年 12 月核对了小红书、抖音、微信视频号，并补入短视频标注、商业披露、广告引证及行业规则。发布场景和证据来源见 `references/`。
+
 ## 功能概述
 
 本 Skill 专注于国内自媒体（抖音/小红书/微信视频号）**发布前的内容风险自审**，核心能力包括：
@@ -35,7 +39,7 @@
 ## 文件结构
 
 ```
-yuwen-publish-precheck/
+fagi-publish-precheck/
 ├── SKILL.md                          # 主技能文件（核心逻辑 + 5 步主流程 + 判定引擎）
 ├── README.md                         # 本文件
 ├── LICENSE                           # MIT 许可证
@@ -75,7 +79,7 @@ yuwen-publish-precheck/
 ### 方式 1：TRAE / Claude Code / Codex
 
 ```bash
-git clone https://github.com/your-username/yuwen-publish-precheck.git ~/.trae/skills/yuwen-publish-precheck
+# 将解压后的 fagi-publish-precheck/ 复制到 ~/.trae/skills/
 ```
 
 ### 方式 2：手动复制

@@ -1,0 +1,25 @@
+{
+  "name": "fagi-xhs-ecommerce-operator",
+  "version": "1.0.4",
+  "description": "小红书闭环电商运营专家。设计品牌与买点、双账号及店铺经营、内容成交、履约复购、聚光和千帆推广与风险控制。",
+  "type": "skill",
+  "main": "SKILL.md",
+  "license": "MIT",
+  "scripts": {
+    "budget": "python3 scripts/budget.py",
+    "test": "python3 -m unittest discover -s tests"
+  },
+  "agent": {
+    "type": "skill",
+    "skill_name": "fagi-xhs-ecommerce-operator",
+    "triggers": [
+      "小红书闭环电商运营专家",
+      "小红书店铺经营",
+      "聚光投放",
+      "千帆推广",
+      "小红书电商运营",
+      "小红书直播带货",
+      "小红书投放止损"
+    ]
+  }
+}

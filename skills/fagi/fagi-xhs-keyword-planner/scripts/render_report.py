@@ -89,6 +89,8 @@ def assemble(data):
 
 def render(data, keywords):
     from export_xlsx import DIM_NAMES, DIM_STRATEGY
+    from hotwords import HEADER, historical_index
+    history = historical_index()
     sections = ['# 小红书关键词矩阵报告', f'行业：{data.get("industry", "")}　账号阶段：{data["stage"]}',
                 '## 搜索量验证结果', '下列数值是词根的搜索量，不是派生关键词的独立搜索量。',
                 table(['词根', '月搜索量', '竞争度', '来源', '核验时间', '核验状态', '未完成原因'],
@@ -97,8 +99,9 @@ def render(data, keywords):
     counts = Counter(x['dim'] for x in keywords)
     sections.append(table(['维度', '数量', 'T1', 'T2', 'T3', '策略定位'],
                    [[dim + ' ' + DIM_NAMES[dim], counts[dim]] + [sum(x['dim'] == dim and x['confidence'] == t for x in keywords) for t in ('T1', 'T2', 'T3')] + [DIM_STRATEGY[dim]] for dim in sorted(counts, key=lambda d: int(d[1:]))]))
-    sections += ['## 关键词矩阵', table(['维度', '序号', '关键词', '搜索意图', '词根', '词根月搜索量', '策略价值', '置信度', '建议账号'],
-                 [[x.get(k) for k in ('dim', 'seq', 'keyword', 'intent', 'root', 'root_volume', 'value_rating', 'confidence', 'account_type')] for x in keywords])]
+    sections += ['## 关键词矩阵', table(['维度', '序号', '关键词', '搜索意图', '词根', '词根月搜索量', '策略价值', '置信度', '建议账号', HEADER],
+                 [[x.get(k) for k in ('dim', 'seq', 'keyword', 'intent', 'root', 'root_volume', 'value_rating', 'confidence', 'account_type')] + [history.get(normalize(x['keyword']))] for x in keywords])]
+    sections.append('历史指数取自用户提供的 2025 年 1 月热词表，仅匹配整词。空白表示未命中，不代表零搜索。历史指数不参与当前搜索量验证。')
     for key, title in [('competitor_analysis', '竞品分析'), ('deployment', '部署策略与执行日历'), ('pending', '待补充项')]:
         if data.get(key):
             sections += ['## ' + title, data[key]]

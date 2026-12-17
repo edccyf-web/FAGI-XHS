@@ -29,6 +29,10 @@ def export_xlsx(data, output_path):
         print(json.dumps({"error": "请先安装 openpyxl: pip3 install openpyxl --break-system-packages"}))
         sys.exit(1)
 
+    from planning import META, PLANS, FIELDS, check
+    errors = check(data)
+    if errors:
+        raise ValueError('、'.join(errors))
     wb = Workbook()
     hf = Font(bold=True, color="FFFFFF", size=11)
     hfill = PatternFill(start_color="4B3FE3", end_color="4B3FE3", fill_type="solid")
@@ -59,6 +63,7 @@ def export_xlsx(data, output_path):
         ("品牌名", meta.get("brand_name", "")),
         ("个人IP名", meta.get("ip_name", "")),
     ]
+    meta_rows.extend((label, meta[key]) for key, label in META.items())
     for i, (k, v) in enumerate(meta_rows, 3):
         ws1.cell(row=i, column=1, value=k).font = Font(bold=True)
         ws1.cell(row=i, column=1).border = tb
@@ -70,7 +75,7 @@ def export_xlsx(data, output_path):
     ws1.cell(row=strategy_start, column=1, value="▎双账号策略总览").font = sf
     ws1.merge_cells(f'A{strategy_start}:D{strategy_start}')
     
-    strategy_headers = ["维度", "个人IP号（建信任·建黏性）", "品牌号（留资·预约）"]
+    strategy_headers = ["维度", "个人 IP 号", "蓝 V 号"]
     for col, h in enumerate(strategy_headers, 1):
         cell = ws1.cell(row=strategy_start+1, column=col, value=h)
         cell.font = hf
@@ -285,6 +290,28 @@ def export_xlsx(data, output_path):
     ws6.column_dimensions['B'].width = 50
     ws6.column_dimensions['C'].width = 14
 
+    for key, title in PLANS.items():
+        ws5.append([title])
+        start = ws5.max_row
+        ws5.cell(start, 1).font = sf
+        ws5.merge_cells(start_row=start, end_row=start, start_column=1, end_column=6)
+        ws5.append(list(FIELDS.values()))
+        for cell in ws5[ws5.max_row]:
+            cell.font, cell.fill, cell.alignment = hf, hfill, ha
+        for row in data[key]:
+            ws5.append([row[field] for field in FIELDS])
+    for col, width in zip('DEF', (55, 36, 32)):
+        ws5.column_dimensions[col].width = width
+    for sheet in (ws1, ws3, ws4, ws5, ws6):
+        for row in sheet.iter_rows():
+            lines = 1
+            for cell in row:
+                if cell.value is None or cell.fill.fill_type:
+                    continue
+                cell.alignment = Alignment(vertical='top', wrap_text=True)
+                width = max(4, int(sheet.column_dimensions[cell.column_letter].width / 2) - 1)
+                lines = max(lines, sum(1 + len(line) // width for line in str(cell.value).splitlines()))
+            sheet.row_dimensions[row[0].row].height = min(400, 17 * lines + 8)
     wb.save(output_path)
     return {
         "status": "ok",

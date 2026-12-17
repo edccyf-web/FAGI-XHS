@@ -1,8 +1,12 @@
 # xhs-keyword-planner
 
-**小红书关键词规划工具 · Xiaohongshu Keyword Planner v1.1.0**
+**小红书关键词规划工具 · Xiaohongshu Keyword Planner v1.1.3**
 
 > 10 维关键词矩阵 + 搜索量验证 + 账号阶段部署。输出 Excel + Markdown 双格式关键词矩阵，含搜索意图、搜索量、策略评级、账号分配建议和分阶段部署策略。
+
+## 历史热词
+
+运行 `python3 scripts/hotwords.py --categories` 查看 2025 年 1 月的品类，运行 `python3 scripts/hotwords.py 美甲` 跨品类检索。详见 [使用说明](SKILL.md#历史热词检索)。Excel 和 Markdown 单列展示历史指数，与本轮词根搜索量分开。
 
 ## 核心能力
 

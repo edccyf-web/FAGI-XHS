@@ -1,9 +1,10 @@
 {
-  "name": "xhs-keyword-planner",
-  "version": "1.1.1",
+  "name": "fagi-xhs-keyword-planner",
+  "version": "1.1.7",
   "description": "小红书关键词规划工具。10维关键词矩阵+搜索量验证+账号阶段部署。输出 Excel+Markdown 双格式关键词矩阵，含搜索意图、搜索量、策略评级、账号分配和部署策略。",
   "main": "SKILL.md",
   "scripts": {
+    "hotwords": "python3 scripts/hotwords.py",
     "export-xlsx": "python3 scripts/export_xlsx.py"
   },
   "keywords": [
@@ -25,7 +26,9 @@
       "小红书SEO关键词",
       "关键词矩阵",
       "小红书词库",
-      "小红书搜索词"
+      "小红书搜索词",
+      "小红书历史热词",
+      "小红书品类热榜"
     ]
   }
 }

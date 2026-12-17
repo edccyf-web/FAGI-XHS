@@ -41,6 +41,12 @@ COLUMN_ALIASES = {
     "share": ["分享", "转发", "shares", "share"],
     "dur": ["人均观看时长", "平均观看时长", "时长", "duration", "avg_duration"],
     "dm": ["弹幕", "danmu", "bullet"],
+    "completion_rate": ["完播率", "视频完播率", "播放完成率", "completion_rate"],
+    "profile_visits": ["主页访问", "主页访问量", "主页访问次数", "profile_visits"],
+    "inquiries": ["有效咨询人数", "咨询人数", "去重咨询人数", "inquiries"],
+    "progressed": ["咨询后续进展人数", "咨询推进人数", "进入下一步人数", "progressed"],
+    "search_views": ["搜索阅读", "搜索阅读数", "搜索来源阅读", "搜索来源阅读量"],
+    "search_share": ["搜索流量占比", "搜索来源占比", "搜索阅读占比"],
 }
 
 UNIT_FIELDS = {"ctr"}  # 这些字段可能是比率
@@ -362,13 +368,37 @@ th,td{padding:8px 7px;text-align:right;border-bottom:1px solid var(--line);font-
 th{color:var(--mut);font-weight:500;text-align:right}
 th:first-child,td:first-child{text-align:left;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 tr:hover td{background:rgba(47,123,255,.06)}
+.actions{margin-bottom:16px}
+.actions th,.actions td{text-align:left;white-space:normal;vertical-align:top;line-height:1.55}
 .stage-pill{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
 .footer{color:var(--mut);font-size:10px;text-align:center;margin-top:20px;line-height:1.8}
 @media(max-width:860px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}}
 """
 
 
-def build_html(notes, title="小红书笔记数据复盘 · 数据仪表盘", window="未提供，待确认", prepared=False):
+def action_table(actions):
+    if not actions:
+        return ""
+    if not isinstance(actions, list) or len(actions) > 2:
+        raise ValueError("行动表需要 1–2 行")
+    rows = []
+    for row in actions:
+        if not isinstance(row, dict):
+            raise ValueError("行动表的每一行需要是对象")
+        # 兼容 1.0.2 用 check 保存的第二列。
+        values = (row.get("observation"), row.get("hypothesis", row.get("check")), row.get("action"))
+        if any(not isinstance(value, str) or not value.strip() for value in values):
+            raise ValueError("每行需填写 observation、hypothesis（或旧版 check）和 action")
+        rows.append("<tr>" + "".join(f"<td>{esc(value)}</td>" for value in values) + "</tr>")
+    body = "".join(rows)
+    return (f'<section class="card actions"><h3>下一篇行动表</h3><table>'
+            '<thead><tr><th scope="col">观察现象</th><th scope="col">可能的问题</th>'
+            '<th scope="col">下一步动作</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></section>')
+
+
+def build_html(notes, title="小红书笔记数据复盘 · 数据仪表盘", window="未提供，待确认", prepared=False,
+               actions=None):
     if not prepared:
         notes = compute(notes)
     n = len(notes)
@@ -396,11 +426,11 @@ def build_html(notes, title="小红书笔记数据复盘 · 数据仪表盘", wi
     # 头条结论：账号级卡点（上游卡死时下游无意义）
     stuck = account_stage(notes)
     stuck_desc = STAGE_LABEL.get(stuck, "—")
-    med_exp = st.median([(x.get("exp") or 0) for x in notes]) if notes else 0
-    stuck_detail = (f"账号曝光中位仅 {int(med_exp):,}，系统性卡在 ① 曝光层——"
+    med_exp = med("exp")
+    stuck_detail = (f"账号曝光中位仅 {int(med_exp):,}，按经验线提示先核对曝光。"
                     f"比率样本不足，原因需结合内容与账号信息核验。"
                     f"不能据此判断内容方向正确或被限流。") if stuck == 1 else \
-                   (f"账号未卡在曝光，按聚合指标定位到 {stuck_desc}。")
+                   (f"按已提供指标的汇总值初筛为 {stuck_desc}，请与同窗口笔记对照。")
 
     missing = {k: sum(x.get(k) is None for x in notes) for k in ("exp", "view", "like", "cmt", "fav", "share", "fen")}
     quality_note = "；".join(f"{k} 缺失 {v}/{n}" for k, v in missing.items() if v)
@@ -409,8 +439,8 @@ def build_html(notes, title="小红书笔记数据复盘 · 数据仪表盘", wi
     # KPI
     kpis = [
         ("笔记数", str(n), "样本量", "--c2"),
-        ("总曝光", f"{int(total_exp):,}", "全部笔记累计", "--c1"),
-        ("总观看", f"{int(total_view):,}", "点击合计", "--c2"),
+        ("曝光合计", f"{int(total_exp):,}", "仅计已知值", "--c1"),
+        ("观看合计", f"{int(total_view):,}", "仅计已知值", "--c2"),
         ("汇总观看÷曝光", pct(agg_ctr), f"逐篇计算值中位 {pct(med_ctr)}", "--c1"),
         ("总互动", f"{int(total_inter):,}", f"互动率 {pct(agg_ir)}", "--c4"),
         ("总涨粉", f"{int(total_fen):,}", "关注合计", "--c5"),
@@ -438,8 +468,10 @@ def build_html(notes, title="小红书笔记数据复盘 · 数据仪表盘", wi
                  f"<td>{ratio_cell}</td>"
                  f"<td><span class='stage-pill' style='background:{sc}22;color:{sc}'>{STAGE_LABEL.get(x['_stage'],'—')}</span></td></tr>")
 
+    known_exp = [item["exp"] for item in notes if item.get("exp") is not None]
+    low_exp = sum(value < 1000 for value in known_exp)
     sample_note = (f"样本量 n={n}，{'低于 5 篇红线，仅逐篇诊断、不给规律结论' if n < 5 else '达到 ≥5 篇阈值，可识别极值与假设（不断言因果）'}。"
-                   f"曝光<1000 的笔记比率 {sum(1 for x in notes if (x.get('exp') or 0) < 1000)/max(n,1)*100:.0f}%。")
+                   f"已知曝光的 {len(known_exp)} 篇中，{low_exp} 篇低于 1000。")
 
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
@@ -454,10 +486,12 @@ def build_html(notes, title="小红书笔记数据复盘 · 数据仪表盘", wi
 
 <div class="kpis">{"".join(f'<div class="kpi" style="--c2:var({c})"><div class="l">{l}</div><div class="v">{v}</div><div class="s">{s}</div></div>' for l,v,s,c in kpis)}</div>
 
+{action_table(actions)}
+
 <div class="alert">
   <div class="ic">⚠️</div>
-  <div><div class="t">卡点定位：{esc(stuck_desc)}</div>
-  <div class="d">{esc(stuck_detail)} 单篇明细见下方数据表；深度归因与下一步动作见 Markdown 报告。</div></div>
+  <div><div class="t">指标粗筛：{esc(stuck_desc)}</div>
+  <div class="d">{esc(stuck_detail)} 单篇明细见下方数据表，深度归因见 Markdown 报告。</div></div>
 </div>
 
 <div class="grid2">
@@ -469,7 +503,7 @@ def build_html(notes, title="小红书笔记数据复盘 · 数据仪表盘", wi
 </div>
 
 <div class="grid2">
-  <div class="card"><h3>点击率 CTR 对比 <span class="tag">封面+标题唯一考卷</span></h3>
+  <div class="card"><h3>点击率 CTR 对比 <span class="tag">平台 CTR 优先</span></h3>
     {bars_svg(labels, ctr_vals, color="#2f7bff", fmt="{:.1f}", unit="%")}
     <div class="legend"><span><i style="color:#2f7bff">●</i>CTR(%)</span><span>经验区间 5–10% 正常</span></div></div>
   <div class="card"><h3>互动率对比 <span class="tag">赞藏评分评 ÷ 观看</span></h3>
@@ -480,15 +514,15 @@ def build_html(notes, title="小红书笔记数据复盘 · 数据仪表盘", wi
 <div class="card" style="margin-bottom:16px"><h3>曝光时间趋势 <span class="tag">按发布日期排序</span></h3>
   {trend_svg(notes)}</div>
 
-<div class="card"><h3>逐篇明细 <span class="tag">含漏斗卡点标注</span></h3>
+<div class="card"><h3>逐篇明细 <span class="tag">含指标初筛标注</span></h3>
   <table><thead><tr><th>笔记标题</th><th>曝光</th><th>观看</th><th>CTR</th><th>互动率</th><th>涨粉</th><th>涨粉率</th><th>藏收比</th><th>卡点</th></tr></thead>
   <tbody>{rows}</tbody></table>
 </div>
 
 <div class="note">📊 可信度图例：🟢 口径确定（公式决定）｜🟡 行业经验值·中（方向可信，数值非标准）｜🔴 经验值·低（仅粗筛，受赛道/粉丝量影响大）。
-<br>🧱 诚实边界：{esc(sample_note)} 本看板所有比率在曝光&lt;1000 或点赞&lt;20 时为噪声，仅描述不解读。平台「封面点击率」与「观看÷曝光」口径可能不一致，以平台列为准。</div>
+<br>🧱 诚实边界：{esc(sample_note)} 比率应结合对应分母和统计窗口解释。低曝光和小样本只提供初筛线索。平台「封面点击率」与「观看÷曝光」口径可能不一致，以平台列为准。</div>
 
-<div class="footer">FAGI · fagi-xhs-data-review 数据仪表盘 ｜ 自包含 HTML · 无外部依赖 ｜ 配合 Markdown 报告使用，深度归因与下一步动作见报告正文</div>
+<div class="footer">FAGI · fagi-xhs-data-review 数据仪表盘 ｜ 自包含 HTML · 无外部依赖 ｜ 配合 Markdown 报告使用，细节见报告正文</div>
 </div></body></html>"""
     return html
 
@@ -501,13 +535,21 @@ def main():
     ap.add_argument("input", help="Excel(.xlsx) / CSV / JSON 数据文件")
     ap.add_argument("output", help="输出的 HTML 仪表盘路径")
     ap.add_argument("--title", default="小红书笔记数据复盘 · 数据仪表盘", help="仪表盘标题")
+    ap.add_argument("--window", default="未提供，待确认", help="数据统计口径")
+    ap.add_argument("--actions", help="由复盘报告提供的 1–2 行行动表 JSON")
     args = ap.parse_args()
 
     notes = load_notes(args.input)
     if not notes:
         print("⚠️ 未解析到任何笔记数据，请检查文件列名或内容。", file=sys.stderr)
         sys.exit(1)
-    html = build_html(notes, title=args.title)
+    actions = None
+    if args.actions:
+        with open(args.actions, encoding="utf-8") as source:
+            actions = json.load(source)
+        if not actions:
+            ap.error("--actions 需要包含 1–2 行行动")
+    html = build_html(notes, title=args.title, window=args.window, actions=actions)
     os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
     with open(args.output, "w", encoding="utf-8") as f:
         f.write(html)

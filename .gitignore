@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .DS_Store
 node_modules/
+
+# 本地报告原件和全文只在本机使用
+/local-reports/
+/skills/fagi/references/reports/private/

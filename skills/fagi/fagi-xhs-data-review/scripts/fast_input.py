@@ -124,7 +124,7 @@ def load_table(path, aliases, sheet=None, ctr_unit='fraction'):
                     value = float(str(value).replace(',', '').rstrip('%'))
                     if pct or (key == 'ctr' and ctr_unit == 'percent'):
                         value /= 100
-                    if not math.isfinite(value) or value < 0 or (key == 'ctr' and value > 1):
+                    if not math.isfinite(value) or value < 0 or (key in ('ctr', 'search_share', 'completion_rate') and value > 1):
                         raise ValueError()
                 except (ValueError, TypeError):
                     warnings.append({'row': row_id, 'field': key, 'value': raw, 'issue': '无效数值或单位待确认'})

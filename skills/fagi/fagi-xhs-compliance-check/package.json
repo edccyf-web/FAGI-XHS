@@ -1,7 +1,7 @@
 {
-  "name": "xhs-compliance-check",
-  "version": "1.0.1",
-  "description": "小红书内容合规检测专家。两阶段检测（手册知识库筛查 + 广告法增补），支持图片OCR识别文字后检测，输出风险等级总览+逐条检测结果+综合评分+自查清单。",
+  "name": "fagi-xhs-compliance-check",
+  "version": "1.1.4",
+  "description": "小红书内容合规检测专家。两阶段检测（小红书平台规则 + 广告及相关监管核验），支持图片OCR识别文字后检测，输出风险等级总览+逐条检测结果+综合评分+自查清单。",
   "main": "SKILL.md",
   "scripts": {
     "ocr": "python3 scripts/ocr.py"
