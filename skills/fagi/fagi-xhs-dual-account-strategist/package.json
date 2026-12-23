@@ -1,6 +1,6 @@
 {
   "name": "fagi-xhs-dual-account-strategist",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "小红书双账号内容策略专家。双账号（个人IP号+品牌号）角色分析、直播与社群策略、每号 12 条月度选题，支持Excel+Markdown双格式输出（6个Sheet），自动跨月呼应与迭代优化。",
   "main": "SKILL.md",
   "scripts": {
