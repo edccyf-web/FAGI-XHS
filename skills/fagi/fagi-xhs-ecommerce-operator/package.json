@@ -1,6 +1,6 @@
 {
   "name": "fagi-xhs-ecommerce-operator",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "小红书闭环电商运营专家。设计品牌与买点、双账号及店铺经营、内容成交、履约复购、聚光和千帆推广与风险控制。",
   "type": "skill",
   "main": "SKILL.md",
