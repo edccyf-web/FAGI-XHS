@@ -1,6 +1,6 @@
 {
   "name": "fagi-publish-precheck",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "国内自媒体发布前风险自审与保意修复 Skill。审口播稿、文章、图文笔记、字幕、封面文字能不能发抖音/小红书/微信视频号，给出具体位置、依据和可直接替换的改稿；被限流/删除/处罚后帮你复盘归因。",
   "main": "SKILL.md",
   "scripts": {
