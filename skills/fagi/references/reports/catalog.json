@@ -2680,5 +2680,219 @@
       50,
       51
     ]
+  },
+  {
+    "id": "R134",
+    "title": "品牌广告产品介绍.pdf",
+    "sha256": "eb1472b62999653f4bba060e0a38f6ef109c33d16697fb66dad6c214248d64d1",
+    "category": "小红书种草学与行业研究",
+    "year": [],
+    "pages": 46,
+    "ocr": 13,
+    "empty": 0,
+    "card": "cards/R134.md",
+    "evidence_pages": [
+      19,
+      23
+    ]
+  },
+  {
+    "id": "R135",
+    "title": "小红书薯条产品介绍.pdf",
+    "sha256": "1d5c5bd753c5f6f6568c7adc1be9dc00b242afce054008220e5ef8deee93b402",
+    "category": "小红书种草学与行业研究",
+    "year": [],
+    "pages": 21,
+    "ocr": 6,
+    "empty": 0,
+    "card": "cards/R135.md",
+    "evidence_pages": [
+      13,
+      14
+    ]
+  },
+  {
+    "id": "R136",
+    "title": "小红书种草营销方法论.pdf",
+    "sha256": "a2b5affa97c983e77a5a9888e6f361600e0731dc2f29dd2f70e25100b228f50c",
+    "category": "小红书种草学与行业研究",
+    "year": [],
+    "pages": 35,
+    "ocr": 11,
+    "empty": 0,
+    "card": "cards/R136.md",
+    "evidence_pages": [
+      12,
+      13,
+      17
+    ]
+  },
+  {
+    "id": "R137",
+    "title": "小红书聚光平台营销玩法.pdf",
+    "sha256": "da065ed514cafcdd2633a464048bc88a34f11d39558351c12c5a5b3ef57cc936",
+    "category": "小红书种草学与行业研究",
+    "year": [],
+    "pages": 34,
+    "ocr": 6,
+    "empty": 0,
+    "card": "cards/R137.md",
+    "evidence_pages": [
+      27,
+      31
+    ]
+  },
+  {
+    "id": "R138",
+    "title": "小红书商业产品全景介绍.pdf",
+    "sha256": "0dfbad2b2dd5932a63ee00cb210bb3119ca1392ce64021601d7c014940ad4d22",
+    "category": "小红书种草学与行业研究",
+    "year": [],
+    "pages": 44,
+    "ocr": 2,
+    "empty": 0,
+    "card": "cards/R138.md",
+    "evidence_pages": [
+      7,
+      19,
+      43
+    ]
+  },
+  {
+    "id": "R139",
+    "title": "小红书薯条产品薯条操作说明.pdf",
+    "sha256": "e49f5548839934c0c87037bd01127a4e67e9971f6bce2142205fd928083d8024",
+    "category": "小红书种草学与行业研究",
+    "year": [],
+    "pages": 32,
+    "ocr": 4,
+    "empty": 0,
+    "card": "cards/R139.md",
+    "evidence_pages": [
+      15,
+      17
+    ]
+  },
+  {
+    "id": "R140",
+    "title": "小红书社区公约与审核规则.pdf",
+    "sha256": "80000dae1877cb0d8f4b7f0baed71e9029fa5fe78b5d1eb937c57017e5ca4849",
+    "category": "小红书种草学与行业研究",
+    "year": [],
+    "pages": 45,
+    "ocr": 24,
+    "empty": 0,
+    "card": "cards/R140.md",
+    "evidence_pages": [
+      10,
+      18,
+      22
+    ]
+  },
+  {
+    "id": "R141",
+    "title": "2025小红书教育行业季度报告.pdf",
+    "sha256": "15e7cc9b843a2f895dd715d78d7ea492cf1fee104777ce934d2352938b90fa93",
+    "category": "小红书种草学与行业研究",
+    "year": [
+      2025
+    ],
+    "pages": 30,
+    "ocr": 30,
+    "empty": 0,
+    "card": "cards/R141.md",
+    "evidence_pages": [
+      14,
+      19,
+      20
+    ]
+  },
+  {
+    "id": "R142",
+    "title": "2025年1-9月宠物保健品市场趋势报告.pdf",
+    "sha256": "da872ea9ef069ebe461ee7e0ca53ef272fdfc228e4f1ede8e3542d1df4c9eb9d",
+    "category": "小红书种草学与行业研究",
+    "year": [
+      2025
+    ],
+    "pages": 44,
+    "ocr": 0,
+    "empty": 0,
+    "card": "cards/R142.md",
+    "evidence_pages": [
+      11,
+      19
+    ]
+  },
+  {
+    "id": "R143",
+    "title": "2025小红书双11大场直播单品打爆策略.pdf",
+    "sha256": "b130c1595e22d84a6f6c1f26a00a3c1230ecca49a8780fd693ff75a878dcf915",
+    "category": "小红书种草学与行业研究",
+    "year": [
+      2025
+    ],
+    "pages": 39,
+    "ocr": 9,
+    "empty": 0,
+    "card": "cards/R143.md",
+    "evidence_pages": [
+      4,
+      8,
+      30
+    ]
+  },
+  {
+    "id": "R144",
+    "title": "2025中国高净值人群金融投资需求与趋势白皮书.pdf",
+    "sha256": "9d42473b869f8d64cebad64b646a3cca6091f5f4cf5f4313d76357cdb557b9d7",
+    "category": "小红书种草学与行业研究",
+    "year": [
+      2025
+    ],
+    "pages": 76,
+    "ocr": 3,
+    "empty": 2,
+    "card": "cards/R144.md",
+    "evidence_pages": [
+      24,
+      32,
+      74
+    ]
+  },
+  {
+    "id": "R145",
+    "title": "赢战2025：电商新趋势下的增长策略与案例拆解（上）.pdf",
+    "sha256": "5de261c07652452551ed4dc288e8bd9cc06dd4959150a99c73e9aed33e5c2155",
+    "category": "小红书种草学与行业研究",
+    "year": [
+      2025
+    ],
+    "pages": 54,
+    "ocr": 9,
+    "empty": 0,
+    "card": "cards/R145.md",
+    "evidence_pages": [
+      25,
+      53
+    ]
+  },
+  {
+    "id": "R146",
+    "title": "小红书双11最佳实践：文玩玉翠-饰品珠宝直播经验大公开.pdf",
+    "sha256": "7693743c47ea9c33537f2ae20eea1cccd7fd97a414f95b5ca577ba17d9c98a4e",
+    "category": "小红书种草学与行业研究",
+    "year": [
+      2025
+    ],
+    "pages": 40,
+    "ocr": 0,
+    "empty": 0,
+    "card": "cards/R146.md",
+    "evidence_pages": [
+      11,
+      19,
+      35
+    ]
   }
 ]
