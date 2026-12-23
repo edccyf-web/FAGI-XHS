@@ -1,6 +1,6 @@
 {
   "name": "fagi",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "description": "FAGI 小红书生态融合智能体 — 九位专家 agent + 更新器协作的小红书经营工具箱",
   "type": "skill",
   "main": "SKILL.md",
