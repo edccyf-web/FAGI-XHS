@@ -237,7 +237,7 @@ def main():
         k = args.report
         method, conf, tags = index[k][args.page-1]
         return emit(dict(report=docs[0],report_note=None if args.index_only else note(docs[0]),page=args.page,method=method,ocr_confidence=conf,
-                         keywords=tags,text=pages[k][args.page-1][2] if pages else None,
+                         keywords=tags,text=pages[k][args.page-1][2] if k in pages else None,
                          record=audit[k][args.page-1],
                          verification=None if args.index_only else original_page(docs[0],args.page,{}),
                          original=None if args.index_only else source_path(docs[0]),warning='页码按文件顺序。图表、否定词、数字及 OCR 请看原页。'))
@@ -266,8 +266,8 @@ def main():
                 linked.setdefault(int(page),[]).append(line)
         best = []
         for num,(method,conf,tags) in enumerate(index[key],1):
-            raw = pages[key][num-1][2] if pages else ''
-            body = norm(raw) if pages else '|'.join(map(norm,tags))
+            raw = pages[key][num-1][2] if key in pages else ''
+            body = norm(raw) if raw else '|'.join(map(norm,tags))
             detail = norm(audit[key][num-1]['detail']) if args.research else ''
             if args.research:
                 record = audit[key][num-1]
@@ -314,7 +314,7 @@ def main():
             if method in ('OCR','混合') and conf is not None and conf<60:
                 score -= .6
             result = dict(id=key,title=d['title'],category=d['category'],page=num if found else None,
-                          method=method if found and pages else ('页关键词' if found else '仅标题'),
+                          method=method if found and key in pages else ('页关键词' if found else '仅标题'),
                           matches=matches,body_hits=found,keywords=tags[:8] if found else [])
             if args.research and review:
                 result['review_level'] = review['level']
