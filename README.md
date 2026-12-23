@@ -69,13 +69,13 @@ python3 -m unittest discover -s skills/fagi/fagi-xhs-ecommerce-operator/tests
 
 [检索与使用说明](skills/fagi/references/reports/guide.md) · [资料目录](skills/fagi/references/reports/catalog.md)
 
-[七步研究规范](skills/fagi/references/reports/research.md) · [6,035 页核验索引](skills/fagi/references/reports/audit.md)
+[七步研究规范](skills/fagi/references/reports/research.md) · [6,575 页核验索引](skills/fagi/references/reports/audit.md)
 
 [OCR 复核与主题查页](skills/fagi/references/reports/review.md) · `python3 skills/fagi/scripts/reports.py 货盘 --review`
 
-当前为 personal-v9。请上传完整 repository 目录中的项目文件，保留 skills/fagi 下的主入口和全部子技能。不要上传 local-reports 或 private。无需安装数据库或连接原始硬盘。
+当前为 personal-v10。请上传完整 repository 目录中的项目文件，保留 skills/fagi 下的主入口和全部子技能。不要上传 local-reports 或 private。无需安装数据库或连接原始硬盘。
 
-- [133 篇报告知识笔记](skills/fagi/references/reports/catalog.md)
+- [146 篇报告知识笔记](skills/fagi/references/reports/catalog.md)
 - [12 个跨报告决策专题](skills/fagi/references/reports/methods.md)
 
 在仓库根目录运行 `python3 skills/fagi/scripts/reports.py 家居 装修 --research`，或直接让 FAGI 结合报告分析。执行 `python3 skills/fagi/tests/test_reports.py` 检查知识库。
