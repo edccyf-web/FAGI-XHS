@@ -1,6 +1,6 @@
 {
   "name": "fagi-update",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "description": "FAGI 更新器 — 从 GitHub 同步最新 FAGI skill，保留用户个人数据",
   "type": "skill",
   "main": "SKILL.md",
