@@ -14,47 +14,31 @@
 import sys
 import os
 import json
-import subprocess
 import platform
 
 
 def extract_text_via_vision(image_path):
-    """使用 macOS Vision 框架识别图片文字（最快，最准确）"""
+    """Pass a local file URL as data to Vision, never as executable source."""
     try:
-        import Quartz
         import Vision
-        from PIL import Image
-        
-        img = Image.open(image_path)
-        # 将 PIL Image 转为 NSImage
-        # 简化为使用命令行工具
-        result = subprocess.run(
-            ['/usr/bin/xcrun', 'run', 'native', '-e', 
-             f'''
-             using ImageIO
-             using Vision
-             
-             let img = NSImage(contentsOf: NSURL(fileURLWithPath: "{image_path}"))
-             guard let cgImage = img?.cgImage else {{ exit(1) }}
-             
-             let request = VNRecognizeTextRequest()
-             request.recognitionLevel = .accurate
-             
-             let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
-             try handler.perform([request])
-             
-             guard let observations = request.results else {{ exit(1) }}
-             for observation in observations {{
-                 print(observation.topCandidates(1).first?.string ?? "")
-             }}
-             '''],
-            capture_output=True, text=True, timeout=30
-        )
-        if result.returncode == 0 and result.stdout.strip():
-            return result.stdout.strip()
+        from Foundation import NSURL, NSDictionary
+        url = NSURL.fileURLWithPath_(os.path.abspath(image_path))
+        request = Vision.VNRecognizeTextRequest.alloc().init()
+        request.setRecognitionLevel_(Vision.VNRequestTextRecognitionLevelAccurate)
+        request.setRecognitionLanguages_(["zh-Hans", "en-US"])
+        handler = Vision.VNImageRequestHandler.alloc().initWithURL_options_(url, NSDictionary.dictionary())
+        ok, error = handler.performRequests_error_([request], None)
+        if not ok or error:
+            return None
+        lines = []
+        for item in request.results() or []:
+            candidates = item.topCandidates_(1)
+            if candidates:
+                lines.append(str(candidates[0].string()))
+        return "\n".join(lines).strip() or None
     except Exception:
-        pass
-    return None
+        # Optional macOS framework unavailable or unable to read this image.
+        return None
 
 
 def extract_text_via_tesseract(image_path):
@@ -77,7 +61,7 @@ def main():
 
     image_path = sys.argv[1]
     
-    if not os.path.exists(image_path):
+    if not os.path.isfile(image_path):
         print(json.dumps({"error": f"文件不存在: {image_path}", "text": ""}, ensure_ascii=False))
         sys.exit(1)
 
