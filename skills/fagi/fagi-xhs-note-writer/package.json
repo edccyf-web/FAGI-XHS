@@ -1,6 +1,6 @@
 {
   "name": "fagi-xhs-note-writer",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "小红书爆款笔记生成器。融合5大爆款文案框架+7种结构+风格切换+AI味检测+关键词密度+合规检查。",
   "main": "SKILL.md",
   "keywords": ["小红书","笔记","爆款","种草","文案"],
