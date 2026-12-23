@@ -17,12 +17,23 @@ def query(*args):
 class ReportsTest(unittest.TestCase):
     def test_catalog(self):
         docs = query('--list')
-        self.assertEqual(len(docs), 133)
-        self.assertEqual(len({d['sha256'] for d in docs}), 133)
-        self.assertEqual(sum(d['pages'] for d in docs), 6035)
+        self.assertEqual(len(docs), 146)
+        self.assertEqual(len({d['sha256'] for d in docs}), 146)
+        self.assertEqual(sum(d['pages'] for d in docs), 6575)
         index = json.loads(gzip.decompress((BASE/'keywords.json.gz').read_bytes()))
         for d in docs:
             self.assertEqual(len(index.get(d['id'], [])), d['pages'])
+
+    def test_seed_reports(self):
+        for key, term, page in [('R136','反漏斗',12), ('R141','选题',19), ('R146','形象款',11)]:
+            result = query('--review', '--report', key, term)['research']['candidates']
+            self.assertEqual(result[0]['page'], page)
+            self.assertIn('待核', result[0]['record']['status'])
+        audit=json.loads(gzip.decompress((BASE/'page-audit.json.gz').read_bytes()))
+        self.assertEqual(sum('review' in r for k,v in audit.items() if k >= 'R134' for r in v), 540)
+        rows = query('--list')[-13:]
+        self.assertEqual(sum(d['ocr'] for d in rows), 117)
+        self.assertEqual(sum(d['pages'] for d in rows), 540)
 
     def test_connections(self):
         agents = json.loads((ROOT/'package.json').read_text())['fagi']['agents']
@@ -64,7 +75,7 @@ class ReportsTest(unittest.TestCase):
 
     def test_ledger(self):
         audit=json.loads(gzip.decompress((BASE/'page-audit.json.gz').read_bytes()))
-        self.assertEqual(len(audit),132)
+        self.assertEqual(len(audit),145)
         for d in query('--list'):
             k=d['id']
             self.assertIn('逐页增补', (BASE/d['card']).read_text())
@@ -99,7 +110,7 @@ class ReportsTest(unittest.TestCase):
 
     def test_second_read(self):
         audit=json.loads(gzip.decompress((BASE/'page-audit.json.gz').read_bytes()))
-        rows=[r for v in audit.values() for r in v if 'review' in r]
+        rows=[r for k,v in audit.items() if k <= 'R133' for r in v if 'review' in r]
         self.assertEqual(len(rows),2290)
         self.assertTrue(all('OCR 待核' in r['v8_status'] for r in rows))
         for key,page in [('R027',19),('R123',15),('R126',33)]:
