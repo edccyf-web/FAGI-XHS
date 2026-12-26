@@ -2,19 +2,19 @@
 
 [离线知识库](references/reports/catalog.md) · [跨报告决策手册](references/reports/methods.md) · [检索用法](references/reports/guide.md)
 
-> **F**usion **A**gent **G**roup **I**ntelligence — 九位专家 agent 协作的小红书经营工具箱
+> **F**usion **A**gent **G**roup **I**ntelligence — 十位专家 agent 协作的小红书经营工具箱
 
-FAGI 是小红书生态经营体系的统一入口。你不需要记住九个工具的名字，只需要把需求告诉 FAGI，它会自动路由到最合适的专家，完成后推荐下一步。
+FAGI 是小红书生态经营体系的统一入口。你不需要记住十个工具的名字，只需要把需求告诉 FAGI，它会自动路由到最合适的专家，完成后推荐下一步。
 
 ## 核心特性
 
 - 🎯 **单入口路由**：用户只对 FAGI 说话，FAGI 自动识别意图并路由到最合适的专家
 - 🔄 **完整闭环**：研究 → 规划 → 创作 → 审查 → 复盘，覆盖小红书经营全流程
-- 🤝 **多 agent 协作**：九位专家各有专长，FAGI 负责协调衔接和结果流转
+- 🤝 **多 agent 协作**：十位专家各有专长，FAGI 负责协调衔接和结果流转
 - 🧭 **动态导航**：每步完成后根据实际结论推荐下一步，不预设固定流程
 - 🆕 **新手友好**：第一次使用有完整教程，用任务语言描述能力，不展示技术细节
 
-## 九位专家 + 更新器
+## 十位专家 + 更新器
 
 | 专家 | 擅长 | 闭环位置 |
 |---|---|---|
@@ -26,6 +26,7 @@ FAGI 是小红书生态经营体系的统一入口。你不需要记住九个工
 | **合规检测官** | 小红书违禁词 9 大章节 + 广告法增补 + 评分 + OCR | 审查 |
 | **发布前审查官** | 多平台（抖音/小红书/视频号）审稿 + 保意修复 + 个人规则库 | 审查 |
 | **小红书闭环电商运营专家** | 品牌与买点、双号与店铺、内容成交、服务复购、聚光及千帆预算与风险 | 经营 |
+| **视觉设计师** | 封面、线上物料与商品详情页成品图 | 设计 |
 | **数据复盘师** | 六层漏斗诊断 + 加码/砍掉判断 + 数据仪表盘 | 复盘 |
 | **更新器** | 从 GitHub 同步最新 FAGI，保留用户个人数据 | 维护 |
 
@@ -77,6 +78,7 @@ fagi/
 ├── fagi-xhs-data-review/             # 数据复盘师
 │   └── SKILL.md
 ├── fagi-xhs-ecommerce-operator/       # 小红书闭环电商运营专家
+├── fagi-xhs-visual-designer/          # 视觉设计师与审美方法库
 ├── fagi-update/                      # 更新器（从 GitHub 同步最新 FAGI）
 │   └── SKILL.md
 ├── LICENSE                           # MIT
@@ -187,6 +189,7 @@ ln -sfn /path/to/your/project/skills/fagi-xhs-keyword-planner /path/to/your/proj
 | `fagi-publish-precheck` | 发布前审查官 | 多平台逐条判定 + 保意修复 + 个人规则库沉淀 |
 | `fagi-xhs-data-review` | 数据复盘师 | 六层漏斗诊断 + 加码/砍掉判断 + HTML 数据仪表盘 |
 | `fagi-xhs-ecommerce-operator` | 小红书闭环电商运营专家 | 双号与店铺、内容成交、投放与风险 |
+| `fagi-xhs-visual-designer` | 视觉设计师 | 封面、线上物料、店铺详情页设计与规格核验 |
 | `fagi-update` | 更新器 | 从 GitHub 同步最新 FAGI，保留用户个人数据 |
 
 ## 许可证

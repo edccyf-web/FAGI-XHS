@@ -42,7 +42,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_entry_points(self):
         agents = json.loads((ROOT / "package.json").read_text())["fagi"]["agents"]
-        self.assertEqual(len(set(agents)), 10)
+        self.assertEqual(len(set(agents)), 11)
         for base in [ROOT] + [ROOT / agent for agent in agents]:
             self.assertIn("scripts/check_update.py", (base / "SKILL.md").read_text())
             self.assertIn("name: " + base.name, (base / "SKILL.md").read_text())

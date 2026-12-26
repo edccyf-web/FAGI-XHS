@@ -102,7 +102,8 @@ description: |
 > - fagi-publish-precheck（发布前审查官）
 > - fagi-xhs-data-review（数据复盘师）
 > - fagi-xhs-ecommerce-operator（小红书闭环电商运营专家）
-> - fagi-update（更新器）
+> - fagi-xhs-visual-designer（视觉设计师）
+- fagi-update（更新器）
 >
 > 你的个人规则库（data/ 目录）已保留，无需重新配置。另说明移出活动目录的重复项数量、保留版本、冲突项（如有）和恢复备份位置。
 
