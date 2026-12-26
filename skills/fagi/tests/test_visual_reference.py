@@ -4,8 +4,11 @@ import sys
 import tempfile
 import unittest
 
-expert = Path(__file__).resolve().parents[1] / "fagi-xhs-visual-designer"
-sys.path.insert(0, str(expert / "scripts"))
+main_dir = Path(__file__).resolve().parents[1]
+expert = main_dir / 'fagi-xhs-visual-designer'
+if not expert.is_dir():
+    expert = main_dir.parent / 'fagi-xhs-visual-designer'
+sys.path.insert(0, str(expert / 'scripts'))
 import reference
 
 
@@ -14,7 +17,7 @@ class TestReference(unittest.TestCase):
         for n in range(1, 11):
             path = expert / "originals" / ("S%02d.jpg" % n)
             self.assertTrue(path.read_bytes().startswith(b"\xff\xd8"))
-        for folder in [expert.parent, expert]:
+        for folder in [main_dir, expert]:
             self.assertIn("同一张原图", (folder / "SKILL.md").read_text(encoding="utf8"))
 
     def test_lock(self):

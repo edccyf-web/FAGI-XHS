@@ -4,7 +4,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-expert = Path(__file__).resolve().parents[1] / 'fagi-xhs-visual-designer'
+main_dir = Path(__file__).resolve().parents[1]
+expert = main_dir / 'fagi-xhs-visual-designer'
+if not expert.is_dir():
+    expert = main_dir.parent / 'fagi-xhs-visual-designer'
 sys.path.insert(0, str(expert / 'scripts'))
 import library
 
@@ -32,7 +35,7 @@ class VisualLibraryTests(unittest.TestCase):
                 self.assertEqual(library.library(False), self.local)
 
     def test_default_entry(self):
-        for folder in [expert.parent, expert]:
+        for folder in [main_dir, expert]:
             self.assertIn('帮我做张封面', (folder / 'SKILL.md').read_text(encoding='utf8'))
         self.assertTrue((expert / 'layout-atlas.png').read_bytes().startswith(b'\x89PNG'))
 
@@ -55,7 +58,7 @@ class DualLibraryTests(unittest.TestCase):
     def test_dual_default(self):
         import json
         import subprocess
-        for folder in (expert.parent, expert):
+        for folder in (main_dir, expert):
             self.assertIn('色彩纹样库', (folder/'SKILL.md').read_text(encoding='utf8'))
         result = json.loads(subprocess.check_output([
             sys.executable, '-B', str(expert/'scripts/library.py'), '--offline', 'M091']))

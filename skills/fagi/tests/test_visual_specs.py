@@ -4,7 +4,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'fagi-xhs-visual-designer/scripts'))
+main_dir = Path(__file__).resolve().parents[1]
+expert = main_dir / 'fagi-xhs-visual-designer'
+if not expert.is_dir():
+    expert = main_dir.parent / 'fagi-xhs-visual-designer'
+sys.path.insert(0, str(expert / 'scripts'))
 import specs
 
 
