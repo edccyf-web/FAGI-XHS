@@ -1,0 +1,17 @@
+{
+  "revision": 1,
+  "entries": {
+    "note_web": {
+      "verified": "2026-12-26",
+      "source": "https://creator.xiaohongshu.com/publish/publish?target=image",
+      "required": {"max_mb": 32},
+      "recommended": {"min_width": 720, "min_height": 960, "min_ratio": [3, 4], "max_ratio": [2, 1], "formats": ["JPEG", "PNG", "WEBP"]}
+    },
+    "detail_spu": {
+      "verified": "2026-12-26",
+      "source": "https://school.xiaohongshu.com/en/open/product/create-spu.html",
+      "required": {"min_width": 750, "max_width": 1242, "max_height": 1546, "max_mb": 2, "formats": ["JPEG", "PNG"]},
+      "recommended": {}
+    }
+  }
+}
