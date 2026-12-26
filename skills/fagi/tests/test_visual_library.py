@@ -35,3 +35,29 @@ class VisualLibraryTests(unittest.TestCase):
         for folder in [expert.parent, expert]:
             self.assertIn('帮我做张封面', (folder / 'SKILL.md').read_text(encoding='utf8'))
         self.assertTrue((expert / 'layout-atlas.png').read_bytes().startswith(b'\x89PNG'))
+
+class DualLibraryTests(unittest.TestCase):
+    def test_local_and_append(self):
+        with patch.object(library, 'fetch', side_effect=AssertionError):
+            source, cards = library.palettes(True)
+        self.assertEqual(source, '随包')
+        self.assertTrue(cards)
+        extra = dict(cards[-1], id=f'C{len(cards)+1:03d}', mood='低饱和')
+        with patch.object(library, 'fetch', return_value=cards+[extra]):
+            self.assertEqual(library.palettes(False), ('GitHub', cards+[extra]))
+        for change in [dict(base='red'), dict(pattern='https://example.com'),
+                       dict(pin_id='123'), dict(id='C001')]:
+            with patch.object(library, 'fetch', return_value=cards+[dict(extra, **change)]):
+                self.assertEqual(library.palettes(False), (source, cards))
+        with patch.object(library, 'fetch', side_effect=TimeoutError):
+            self.assertEqual(library.palettes(False), (source, cards))
+
+    def test_dual_default(self):
+        import json
+        import subprocess
+        for folder in (expert.parent, expert):
+            self.assertIn('色彩纹样库', (folder/'SKILL.md').read_text(encoding='utf8'))
+        result = json.loads(subprocess.check_output([
+            sys.executable, '-B', str(expert/'scripts/library.py'), '--offline', 'M091']))
+        self.assertEqual([x['id'] for x in result['methods']], ['M091'])
+        self.assertGreaterEqual(len(result['palettes']), 2)
